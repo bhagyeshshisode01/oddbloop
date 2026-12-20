@@ -8,89 +8,267 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffb627,#1d1407);--ink:light-dark(#241505,#ffe9b8);--face:light-dark(#fff8e6,#2d200c);--soft:light-dark(#ffcf6e,#2f220d);--acc:#ec3a1e;--mute:light-dark(#6e4b10,#c9a566);--edge:light-dark(#241505,#0c0803)}
+:root{color-scheme:light dark;--bg:light-dark(#ffb627,#1d1407);--ink:light-dark(#241505,#ffe9b8);--face:light-dark(#fff8e6,#2d200c);--goo:light-dark(#ff8a2b,#5a2c0c);--goo2:light-dark(#ffd27a,#3a2a10);--acc:#ec3a1e;--mute:light-dark(#6e4b10,#c9a566);--edge:light-dark(#241505,#0c0803);--cream:#ffe9b8}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1,h2,h3{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;line-height:1.02;margin:0}
 a{color:inherit}
-a:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:12px}
-.wrap{max-width:1100px;margin:0 auto;padding-inline:max(5vw,16px)}
+a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:14px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-#hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(40px,7vw,96px)}
-@media(max-width:720px){#hero{grid-template-columns:minmax(0,1fr)}}
-#hero h1{font-size:clamp(56px,10vw,104px);letter-spacing:-1.5px;transform:rotate(-2deg);transform-origin:left}
-#hero p{font-size:clamp(18px,2.2vw,22px);max-width:30ch;margin:18px 0 0}
-#mascot{width:100%;max-width:380px;justify-self:center;filter:drop-shadow(10px 14px 0 rgba(36,21,5,.25))}
-#mascot .eye{animation:blink 4.5s infinite;transform-origin:200px 170px}
-#mascot .body{animation:wob 6s ease-in-out infinite;transform-origin:200px 330px}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@keyframes wob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
-
-.wave{display:block;width:100%;height:48px;margin-bottom:-1px}
-#toys{background:var(--edge);color:#ffe9b8;padding-block:clamp(32px,5vw,72px)}
-#toys h2{font-size:clamp(34px,5vw,52px);transform:rotate(-1.5deg);transform-origin:left;margin-bottom:28px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
-.toy{display:flex;flex-direction:column;gap:12px;text-decoration:none;background:#ffe9b8;color:#241505;border-radius:26px;padding:20px;box-shadow:6px 6px 0 #ffb627;transition:transform .12s,box-shadow .12s}
-.toy:nth-child(odd){transform:rotate(-1.2deg)}.toy:nth-child(even){transform:rotate(1.2deg)}
-.toy:hover{transform:translate(-3px,-3px) rotate(0);box-shadow:10px 10px 0 #ffb627}
-.toy svg{width:100%;height:auto;background:#ffb627;border-radius:18px}
-.toy h3{font-size:30px}
-.toy p{margin:0;color:#6e4b10}
-.toy b{align-self:flex-start;background:var(--acc);color:#fff8e6;border-radius:999px;padding:6px 16px;font:700 16px Fredoka,system-ui,sans-serif}
-.soon{background:transparent;color:#ffe9b8;box-shadow:none;border:3px dashed #8c6a2c;justify-content:center;align-items:center;text-align:center;min-height:260px}
-.soon p{color:#d9bd86}
-footer{display:flex;gap:10px;align-items:center;justify-content:center;padding-block:28px 40px;color:var(--mute);font-size:14px}
+@media (hover:hover) and (pointer:fine){body.cur,body.cur a,body.cur #mascot{cursor:none}}
 </style>
 </head>
 <body>
-<main>
-  <section id="hero" class="wrap">
-    <div>
-      <h1>oddbloop</h1>
-      <svg viewBox="0 0 300 18" style="width:min(320px,70%);height:18px;display:block;margin-top:6px" aria-hidden="true"><path d="M3 10c20-12 30 12 50 0s30-12 50 0 30 12 50 0 30-12 50 0 30 12 50 0 30-10 44-2" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/></svg>
-      <p>Tiny toys, big feelings. Small, strange web games you can play in a minute and think about for a week.</p>
-    </div>
-    <svg id="mascot" viewBox="0 0 400 400" role="img" aria-label="The oddbloop mascot: a red one-eyed blob">
-      <ellipse cx="200" cy="372" rx="120" ry="14" fill="rgba(36,21,5,.18)"/>
-      <g class="body">
-        <path d="M206 64c6-22 30-28 40-14" fill="none" stroke="var(--edge)" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="250" cy="44" r="16" fill="var(--acc)" stroke="var(--edge)" stroke-width="6"/>
-        <path d="M200 78c84 0 148 60 150 140s-40 150-150 150S46 312 50 222 116 78 200 78z" fill="var(--acc)" stroke="var(--edge)" stroke-width="7"/>
-        <path d="M120 150c20-30 50-44 80-44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".35"/>
-        <g class="eye"><circle cx="200" cy="170" r="54" fill="#fff" stroke="var(--edge)" stroke-width="7"/><circle cx="212" cy="176" r="22" fill="var(--edge)"/><circle cx="204" cy="166" r="6" fill="#fff"/></g>
-        <path d="M168 270c20 18 46 18 66 0" fill="none" stroke="var(--edge)" stroke-width="7" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </section>
 
-  <svg class="wave" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C100 0 200 0 300 24s200 24 300 0 200-24 300 0 200 24 300 0V48H0z" fill="var(--edge)"/></svg>
-  <section id="toys">
-    <div class="wrap">
-      <h2>The toys</h2>
-      <div id="grid">
-        <a class="toy" href="/feel-a-minute">
-          <svg viewBox="0 0 300 170" aria-hidden="true">
-            <circle cx="150" cy="92" r="64" fill="#fff8e6" stroke="#241505" stroke-width="6"/>
-            <rect x="138" y="14" width="24" height="18" rx="5" fill="#e9b35a" stroke="#241505" stroke-width="4"/>
-            <line x1="150" y1="92" x2="150" y2="40" stroke="#ec3a1e" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="150" cy="92" r="8" fill="#ec3a1e" stroke="#241505" stroke-width="3"/>
-            <text x="150" y="148" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#241505">60?</text>
+<style>
+#cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--acc);border:3px solid var(--edge);pointer-events:none;z-index:50;display:none;will-change:transform;transition:width .15s,height .15s,margin .15s}
+#cursor i{position:absolute;inset:22%;border-radius:50%;background:#fff;border:2px solid var(--edge)}
+#cursor i::after{content:"";position:absolute;inset:28%;border-radius:50%;background:var(--edge)}
+body.cur #cursor{display:block}
+#cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+</style>
+<div id="cursor" aria-hidden="true"><i></i></div>
+
+<style>
+#hero{position:relative;min-height:min(100svh,880px);display:grid;align-items:center;overflow:hidden;isolation:isolate}
+#goo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+#heroIn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:clamp(60px,8vw,110px) clamp(90px,10vw,140px)}
+@media(max-width:760px){#heroIn{grid-template-columns:minmax(0,1fr);text-align:center}#heroIn p{margin-inline:auto}}
+#logoRow{display:flex;align-items:center;gap:10px;font:700 18px Fredoka,system-ui,sans-serif;margin-bottom:20px}
+@media(max-width:760px){#logoRow{justify-content:center}}
+#title{font-size:clamp(68px,13vw,168px);letter-spacing:-3px;display:flex;flex-wrap:wrap}
+@media(max-width:760px){#title{justify-content:center}}
+#title span{display:inline-block;animation:hop 2.6s cubic-bezier(.3,1.6,.5,1) infinite;animation-delay:calc(var(--i)*.09s);transform-origin:50% 100%;text-shadow:5px 6px 0 var(--acc)}
+@keyframes hop{0%,62%,100%{transform:translateY(0) scale(1,1)}70%{transform:translateY(-.14em) scale(.94,1.08) rotate(-4deg)}80%{transform:translateY(0) scale(1.1,.9)}88%{transform:scale(.97,1.03)}}
+#heroIn p{font-size:clamp(19px,2.2vw,24px);max-width:28ch;margin:22px 0 30px}
+#cta{display:inline-flex;align-items:center;gap:12px;text-decoration:none;background:var(--edge);color:var(--cream);border-radius:999px;padding:14px 26px 14px 14px;font:700 22px Fredoka,system-ui,sans-serif;box-shadow:6px 6px 0 var(--acc);transition:transform .15s,box-shadow .15s}
+#cta:hover{transform:translate(-3px,-3px) rotate(-2deg);box-shadow:10px 10px 0 var(--acc)}
+#cta svg{width:46px;height:46px;flex:none}
+#cta .hand{transform-origin:23px 25px;animation:tick 4s steps(60) infinite}
+@keyframes tick{to{transform:rotate(360deg)}}
+#mascot{width:100%;max-width:470px;justify-self:center;overflow:visible;cursor:pointer}
+#mascot .shadow{transform-origin:200px 384px;animation:shad 3.2s ease-in-out infinite}
+#mascot .float{animation:float 3.2s ease-in-out infinite}
+#mascot .body{transform-origin:200px 360px}
+#mascot.squash .body{animation:boing .7s cubic-bezier(.3,1.8,.5,1)}
+#mascot .lid{transform-origin:200px 130px;animation:blink 5s infinite}
+#mascot .ant{transform-origin:206px 96px;animation:sway 2.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes shad{0%,100%{transform:scaleX(1);opacity:.22}50%{transform:scaleX(.8);opacity:.12}}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+@keyframes sway{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
+@keyframes boing{0%{transform:scale(1)}25%{transform:scale(1.25,.72)}55%{transform:scale(.86,1.16)}80%{transform:scale(1.05,.96)}100%{transform:scale(1)}}
+#bubble{position:absolute;right:max(5vw,16px);top:clamp(60px,8vw,110px);background:var(--face);border:3px solid var(--edge);border-radius:22px;padding:10px 16px;font:700 18px Fredoka,system-ui,sans-serif;box-shadow:4px 4px 0 var(--edge);transform:rotate(4deg) scale(0);transform-origin:0 100%;transition:transform .25s cubic-bezier(.3,1.7,.5,1);pointer-events:none}
+#bubble.on{transform:rotate(4deg) scale(1)}
+</style>
+<header id="hero">
+  <canvas id="goo" aria-hidden="true"></canvas>
+  <div id="heroIn" class="wrap">
+    <div>
+      <div id="logoRow">
+        <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9c11 0 19 8 19 18s-6 18-19 18S4 39 5 28 13 9 24 9z" fill="var(--acc)" stroke="var(--edge)" stroke-width="3"/><circle cx="24" cy="22" r="7" fill="#fff" stroke="var(--edge)" stroke-width="2.5"/><circle cx="25" cy="23" r="3" fill="var(--edge)"/></svg>
+        <span>a tiny toy studio</span>
+      </div>
+      <h1 id="title" aria-label="oddbloop"><span style="--i:0">o</span><span style="--i:1">d</span><span style="--i:2">d</span><span style="--i:3">b</span><span style="--i:4">l</span><span style="--i:5">o</span><span style="--i:6">o</span><span style="--i:7">p</span></h1>
+      <p>Tiny toys, big feelings. Strange little web games you can finish in a minute and think about for a week.</p>
+      <a id="cta" href="/feel-a-minute">
+        <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="25" r="19" fill="#fff8e6" stroke="#241505" stroke-width="3"/><rect x="19" y="2" width="8" height="5" rx="2" fill="#e9b35a" stroke="#241505" stroke-width="2"/><g class="hand"><line x1="23" y1="25" x2="23" y2="11" stroke="#ec3a1e" stroke-width="3" stroke-linecap="round"/></g><circle cx="23" cy="25" r="3" fill="#ec3a1e"/></svg>
+        Play Feel a Minute
+      </a>
+    </div>
+    <svg id="mascot" viewBox="0 0 400 400" role="button" tabindex="0" aria-label="Poke the oddbloop mascot">
+      <ellipse class="shadow" cx="200" cy="384" rx="118" ry="13" fill="var(--edge)"/>
+      <g class="float"><g class="body">
+        <g class="ant"><path d="M206 96c4-30 34-40 48-22" fill="none" stroke="var(--edge)" stroke-width="7" stroke-linecap="round"/><circle cx="256" cy="70" r="17" fill="var(--acc)" stroke="var(--edge)" stroke-width="6"/></g>
+        <path d="M200 96c88 0 150 58 152 138s-42 132-152 132S46 318 50 230 112 96 200 96z" fill="var(--acc)" stroke="var(--edge)" stroke-width="7"/>
+        <path d="M112 176c18-34 52-54 88-56" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".35"/>
+        <ellipse cx="118" cy="262" rx="20" ry="12" fill="#ff8a70" opacity=".7"/><ellipse cx="282" cy="262" rx="20" ry="12" fill="#ff8a70" opacity=".7"/>
+        <circle cx="200" cy="190" r="60" fill="#fff" stroke="var(--edge)" stroke-width="7"/>
+        <g id="pupil"><circle cx="200" cy="190" r="25" fill="#241505"/><circle cx="191" cy="180" r="8" fill="#fff"/></g>
+        <path class="lid" d="M140 190a60 60 0 0 1 120 0z" fill="var(--acc)" stroke="var(--edge)" stroke-width="7"/>
+        <path d="M168 290c20 18 46 18 66 0" fill="none" stroke="var(--edge)" stroke-width="7" stroke-linecap="round"/>
+      </g></g>
+    </svg>
+  </div>
+  <div id="bubble" aria-live="polite">bloop!</div>
+</header>
+
+<style>
+#strips{position:relative;height:150px;margin-top:-80px;z-index:2;pointer-events:none}
+.strip{position:absolute;left:-5%;width:110%;overflow:hidden;white-space:nowrap;border-block:3px solid var(--edge);padding:12px 0;font:700 clamp(20px,3vw,30px)/1 Fredoka,system-ui,sans-serif}
+.strip div{display:inline-block;animation:run 24s linear infinite}
+.strip.a{top:20px;background:var(--acc);color:#fff8e6;transform:rotate(-3deg)}
+.strip.b{top:70px;background:#241505;color:#ffe9b8;transform:rotate(2.5deg)}
+.strip.b div{animation-direction:reverse;animation-duration:30s}
+.strip b{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:currentColor;margin:0 .7em;vertical-align:.08em}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<div id="strips" aria-hidden="true">
+  <div class="strip a"><div id="sa"></div></div>
+  <div class="strip b"><div id="sb"></div></div>
+</div>
+
+<style>
+#toys{background:#241505;color:#ffe9b8;padding-block:clamp(100px,11vw,150px) clamp(60px,8vw,110px);margin-top:-70px;position:relative}
+#toys h2{font-size:clamp(44px,7vw,84px);letter-spacing:-1px}
+#toys .sub{color:#d9bd86;margin:8px 0 40px;font-size:19px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:34px;perspective:900px}
+.toy{position:relative;display:flex;flex-direction:column;gap:12px;text-decoration:none;background:#ffe9b8;color:#241505;border-radius:30px;padding:22px;box-shadow:8px 8px 0 #ffb627;transform:rotate(var(--r,0deg));transition:transform .2s ease-out,box-shadow .2s}
+.toy:nth-child(1){--r:-1.6deg}.toy:nth-child(2){--r:1.8deg}
+a.toy:hover{box-shadow:14px 14px 0 var(--acc)}
+.art{border-radius:20px;background:#ffb627;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;position:relative}
+.toy h3{font-size:34px}
+.toy p{margin:0;color:#6e4b10}
+.go{align-self:flex-start;background:var(--acc);color:#fff8e6;border-radius:999px;padding:8px 20px;font:700 18px Fredoka,system-ui,sans-serif}
+.tag{position:absolute;top:-14px;right:20px;z-index:2;background:var(--acc);color:#fff8e6;border:3px solid #241505;border-radius:999px;padding:3px 14px;font:700 15px Fredoka,system-ui,sans-serif;transform:rotate(6deg)}
+.ray{position:absolute;inset:-40%;background:repeating-conic-gradient(#ffc44d 0 10deg,#ffb627 10deg 20deg);animation:tick 30s linear infinite}
+.mini{width:62%;position:relative;overflow:visible}
+.mini .h{transform-origin:150px 100px;animation:fast 1.6s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes fast{0%{transform:rotate(0)}70%{transform:rotate(330deg)}85%{transform:rotate(355deg)}100%{transform:rotate(360deg)}}
+.soon{background:transparent;color:#ffe9b8;box-shadow:none;border:3px dashed #8c6a2c}
+.soon .art{background:#3a2a10}
+.soon p{color:#d9bd86}
+.box{width:40%;animation:rattle 2.8s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes rattle{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-8deg)}78%{transform:rotate(7deg)}82%{transform:rotate(-5deg)}86%{transform:rotate(3deg)}}
+</style>
+<section id="toys">
+  <div class="wrap">
+    <h2>The toys</h2>
+    <p class="sub">Each one takes about a minute. No sign-ups, no ads, no point. Mostly.</p>
+    <div id="grid">
+      <a class="toy" href="/feel-a-minute">
+        <span class="tag">new</span>
+        <div class="art"><div class="ray"></div>
+          <svg class="mini" viewBox="0 0 300 200" aria-hidden="true">
+            <rect x="136" y="8" width="28" height="22" rx="6" fill="#e9b35a" stroke="#241505" stroke-width="5"/>
+            <circle cx="150" cy="100" r="78" fill="#e9b35a" stroke="#241505" stroke-width="6"/>
+            <circle cx="150" cy="100" r="64" fill="#fff8e6" stroke="#241505" stroke-width="5"/>
+            <g class="h"><line x1="150" y1="100" x2="150" y2="46" stroke="#ec3a1e" stroke-width="7" stroke-linecap="round"/></g>
+            <circle cx="150" cy="100" r="9" fill="#ec3a1e" stroke="#241505" stroke-width="4"/>
+            <text x="244" y="60" font-family="Fredoka, sans-serif" font-weight="700" font-size="34" fill="#241505" transform="rotate(12 244 60)">60?</text>
           </svg>
-          <h3>Feel a Minute</h3>
-          <p>No clock, no counting. Stop when you think exactly 60 seconds have passed. Then try sabotage mode.</p>
-          <b>Play</b>
-        </a>
-        <div class="toy soon">
-          <h3>Next toy</h3>
-          <p>Something odd is brewing.</p>
         </div>
+        <h3>Feel a Minute</h3>
+        <p>No clock, no counting. Stop when you think exactly 60 seconds have passed. Then survive sabotage mode.</p>
+        <span class="go">Play</span>
+      </a>
+      <div class="toy soon">
+        <div class="art">
+          <svg class="box" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 44h92v62H14z" fill="#c0852a" stroke="#ffe9b8" stroke-width="5" stroke-linejoin="round"/><path d="M8 30h104v18H8z" fill="#e9b35a" stroke="#ffe9b8" stroke-width="5" stroke-linejoin="round"/><text x="60" y="94" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="40" fill="#ffe9b8">?</text></svg>
+        </div>
+        <h3>Next toy</h3>
+        <p>Something odd is brewing in the box. It keeps moving.</p>
       </div>
     </div>
-  </section>
-  <svg class="wave" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1);margin-top:-1px"><path d="M0 30C100 0 200 0 300 24s200 24 300 0 200-24 300 0 200 24 300 0V48H0z" fill="var(--edge)"/></svg>
-</main>
-<footer><span>theoddbloop.in</span></footer>
+  </div>
+</section>
+
+<style>
+#rules{padding-block:clamp(70px,9vw,130px);position:relative;isolation:isolate}
+#rules h2{font-size:clamp(40px,6.5vw,78px);max-width:14ch;letter-spacing:-1px}
+#stickers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px;margin-top:46px}
+.st{background:var(--face);border:3px solid var(--edge);border-radius:28px;padding:22px 24px;box-shadow:7px 7px 0 var(--edge);transform:rotate(var(--r));transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.st:hover{transform:rotate(0) scale(1.05)}
+.st .n{font:700 clamp(58px,8vw,84px)/1 Fredoka,system-ui,sans-serif;color:var(--acc)}
+.st p{margin:6px 0 0;font-weight:600}
+.orb{position:absolute;border-radius:50%;background:var(--goo2);z-index:-1;animation:float 7s ease-in-out infinite}
+</style>
+<section id="rules" class="wrap">
+  <div class="orb" style="width:260px;height:260px;right:0;top:40px"></div>
+  <div class="orb" style="width:140px;height:140px;left:30%;bottom:20px;animation-delay:-3s"></div>
+  <h2>Toys you finish in a minute. Thoughts you don't.</h2>
+  <div id="stickers">
+    <div class="st" style="--r:-2deg"><div class="n">1</div><p>minute to play, give or take your inner clock</p></div>
+    <div class="st" style="--r:1.5deg"><div class="n">0</div><p>sign-ups, downloads or cookie banners</p></div>
+    <div class="st" style="--r:-1deg"><div class="n">&#8734;</div><p>overthinking afterwards, at no extra cost</p></div>
+  </div>
+</section>
+
+<style>
+footer{position:relative;background:var(--acc);color:#fff8e6;padding-block:70px 60px;text-align:center;overflow:hidden}
+footer .big{font:700 clamp(64px,16vw,220px)/.8 Fredoka,system-ui,sans-serif;letter-spacing:-4px}
+footer p{margin:18px 0 0;font-weight:600}
+.peek{position:absolute;bottom:-6px;width:clamp(70px,9vw,110px);animation:peek 6s ease-in-out infinite}
+.peek.l{left:6%}.peek.r{right:8%;animation-delay:-3s}
+@keyframes peek{0%,40%,100%{transform:translateY(75%)}50%,80%{transform:translateY(0)}}
+</style>
+<footer>
+  <div class="big">oddbloop</div>
+  <p>theoddbloop.in</p>
+  <svg class="peek l" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10c26 0 44 18 44 44v46H6V54C6 28 24 10 50 10z" fill="#ffb627" stroke="#241505" stroke-width="5"/><circle cx="50" cy="44" r="16" fill="#fff" stroke="#241505" stroke-width="4"/><circle cx="54" cy="46" r="7" fill="#241505"/></svg>
+  <svg class="peek r" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10c26 0 44 18 44 44v46H6V54C6 28 24 10 50 10z" fill="#241505" stroke="#241505" stroke-width="5"/><circle cx="50" cy="44" r="16" fill="#fff" stroke="#241505" stroke-width="4"/><circle cx="46" cy="46" r="7" fill="#241505"/></svg>
+</footer>
+
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=i=>document.getElementById(i);
+
+const words=['tiny toys','big feelings','play in a minute','no sign-ups','strange on purpose','made by a blob'];
+$('sa').innerHTML=words.map(w=>w+'<b></b>').join('').repeat(6);
+$('sb').innerHTML=[...words].reverse().map(w=>w+'<b></b>').join('').repeat(6);
+
+let mx=innerWidth*.7,my=innerHeight*.4,cx=mx,cy=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!still;
+const cur=$('cursor');
+if(fine){document.body.classList.add('cur');
+ document.querySelectorAll('a,#mascot,.st,.toy').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))})}
+
+const masc=$('mascot'),pupil=$('pupil'),bubble=$('bubble');
+const lines=['bloop!','hey, that tickles','I am 98% goo','poke harder','you found me','try sabotage mode'];
+let li=0,ac=null;
+function boop(){
+ masc.classList.remove('squash');void masc.getBoundingClientRect();masc.classList.add('squash');
+ bubble.textContent=lines[li++%lines.length];bubble.classList.add('on');clearTimeout(boop.t);boop.t=setTimeout(()=>bubble.classList.remove('on'),1600);
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(880,t+.12);o.frequency.exponentialRampToValueAtTime(330,t+.25);g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.32)}catch{}
+}
+masc.addEventListener('click',boop);
+masc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();boop()}});
+
+if(fine)document.querySelectorAll('a.toy').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateX(${(-y*12).toFixed(2)}deg) rotateY(${(x*14).toFixed(2)}deg) scale(1.02)`});
+ c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+const cv=$('goo'),ctx=cv.getContext('2d'),off=document.createElement('canvas'),oc=off.getContext('2d');
+const S=7;let W=0,H=0,img=null;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const balls=Array.from({length:8},()=>({r:rnd(.08,.15),ax:rnd(.1,.9),ay:rnd(.1,.9),fx:rnd(.08,.2),fy:rnd(.08,.2),p:rnd(0,6.28)}));
+function size(){const r=cv.getBoundingClientRect();W=Math.max(40,Math.ceil(r.width/S));H=Math.max(30,Math.ceil(r.height/S));off.width=W;off.height=H;cv.width=Math.round(r.width);cv.height=Math.round(r.height);img=oc.createImageData(W,H)}
+const ro=new ResizeObserver(size);ro.observe(cv);
+let col1=[255,138,43],col2=[255,210,122];
+function rgb(v){const t=document.createElement('i');t.style.color=v;document.body.appendChild(t);const m=getComputedStyle(t).color.match(/[\d.]+/g);t.remove();return m?m.slice(0,3).map(Number):null}
+function colors(){const s=getComputedStyle(document.documentElement);col1=rgb(s.getPropertyValue('--goo'))||col1;col2=rgb(s.getPropertyValue('--goo2'))||col2}
+colors();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colors);
+const mo=new MutationObserver(colors);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+let heroVis=true;const io=new IntersectionObserver(e=>{heroVis=e[0].isIntersecting});io.observe($('hero'));
+function draw(t){
+ if(!img)return;
+ const T=t/1000,mn=Math.min(W,H);
+ const bs=balls.map(b=>({x:(b.ax+Math.sin(T*b.fx+b.p)*.28)*W,y:(b.ay+Math.cos(T*b.fy*1.3+b.p)*.28)*H,r2:(b.r*mn*2.2)**2}));
+ const r=cv.getBoundingClientRect();bs.push({x:(cx-r.left)/S,y:(cy-r.top)/S,r2:(mn*.16)**2});
+ const d=img.data;let k=0;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){let f=0;for(const b of bs){const dx=x-b.x,dy=y-b.y;f+=b.r2/(dx*dx+dy*dy+1)}
+  if(f>1){const c=f>2.2?col2:col1;d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255}
+  else if(f>.85){d[k]=col1[0];d[k+1]=col1[1];d[k+2]=col1[2];d[k+3]=(f-.85)/.15*255}
+  else d[k+3]=0;k+=4}
+ oc.putImageData(img,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,cv.width,cv.height);
+}
+
+let px=0,py=0;
+function loop(t){
+ cx+=(mx-cx)*.12;cy+=(my-cy)*.12;
+ if(fine){const vx=mx-cx,vy=my-cy,sp=Math.min(Math.hypot(vx,vy)/40,.5),ang=Math.atan2(vy,vx);cur.style.transform=`translate(${mx}px,${my}px) rotate(${ang}rad) scale(${1+sp},${1-sp*.6})`}
+ const r=masc.getBoundingClientRect(),ex=r.left+r.width*.5,ey=r.top+r.height*.475,dx=mx-ex,dy=my-ey,dist=Math.hypot(dx,dy)||1,m=Math.min(dist/12,24);
+ px+=(dx/dist*m-px)*.2;py+=(dy/dist*m-py)*.2;pupil.setAttribute('transform',`translate(${px.toFixed(1)} ${py.toFixed(1)})`);
+ if(heroVis)draw(t);
+ requestAnimationFrame(loop);
+}
+if(still){size();setTimeout(()=>draw(4000),60)}else requestAnimationFrame(loop);
+}
+</script>
 </body>
 </html>
