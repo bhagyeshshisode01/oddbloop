@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oddbloop</title>
+<meta name="description" content="oddbloop makes tiny toys with big feelings: small, strange web games you can play in a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb627,#1d1407);--ink:light-dark(#241505,#ffe9b8);--face:light-dark(#fff8e6,#2d200c);--soft:light-dark(#ffcf6e,#2f220d);--acc:#ec3a1e;--mute:light-dark(#6e4b10,#c9a566);--edge:light-dark(#241505,#0c0803)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:12px}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(40px,7vw,96px)}
+@media(max-width:720px){#hero{grid-template-columns:minmax(0,1fr)}}
+#hero h1{font-size:clamp(56px,10vw,104px);letter-spacing:-1.5px;transform:rotate(-2deg);transform-origin:left}
+#hero p{font-size:clamp(18px,2.2vw,22px);max-width:30ch;margin:18px 0 0}
+#mascot{width:100%;max-width:380px;justify-self:center;filter:drop-shadow(10px 14px 0 rgba(36,21,5,.25))}
+#mascot .eye{animation:blink 4.5s infinite;transform-origin:200px 170px}
+#mascot .body{animation:wob 6s ease-in-out infinite;transform-origin:200px 330px}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+
+.wave{display:block;width:100%;height:48px;margin-bottom:-1px}
+#toys{background:var(--edge);color:#ffe9b8;padding-block:clamp(32px,5vw,72px)}
+#toys h2{font-size:clamp(34px,5vw,52px);transform:rotate(-1.5deg);transform-origin:left;margin-bottom:28px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.toy{display:flex;flex-direction:column;gap:12px;text-decoration:none;background:#ffe9b8;color:#241505;border-radius:26px;padding:20px;box-shadow:6px 6px 0 #ffb627;transition:transform .12s,box-shadow .12s}
+.toy:nth-child(odd){transform:rotate(-1.2deg)}.toy:nth-child(even){transform:rotate(1.2deg)}
+.toy:hover{transform:translate(-3px,-3px) rotate(0);box-shadow:10px 10px 0 #ffb627}
+.toy svg{width:100%;height:auto;background:#ffb627;border-radius:18px}
+.toy h3{font-size:30px}
+.toy p{margin:0;color:#6e4b10}
+.toy b{align-self:flex-start;background:var(--acc);color:#fff8e6;border-radius:999px;padding:6px 16px;font:700 16px Fredoka,system-ui,sans-serif}
+.soon{background:transparent;color:#ffe9b8;box-shadow:none;border:3px dashed #8c6a2c;justify-content:center;align-items:center;text-align:center;min-height:260px}
+.soon p{color:#d9bd86}
+footer{display:flex;gap:10px;align-items:center;justify-content:center;padding-block:28px 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <section id="hero" class="wrap">
+    <div>
+      <h1>oddbloop</h1>
+      <svg viewBox="0 0 300 18" style="width:min(320px,70%);height:18px;display:block;margin-top:6px" aria-hidden="true"><path d="M3 10c20-12 30 12 50 0s30-12 50 0 30 12 50 0 30-12 50 0 30 12 50 0 30-10 44-2" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/></svg>
+      <p>Tiny toys, big feelings. Small, strange web games you can play in a minute and think about for a week.</p>
+    </div>
+    <svg id="mascot" viewBox="0 0 400 400" role="img" aria-label="The oddbloop mascot: a red one-eyed blob">
+      <ellipse cx="200" cy="372" rx="120" ry="14" fill="rgba(36,21,5,.18)"/>
+      <g class="body">
+        <path d="M206 64c6-22 30-28 40-14" fill="none" stroke="var(--edge)" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="250" cy="44" r="16" fill="var(--acc)" stroke="var(--edge)" stroke-width="6"/>
+        <path d="M200 78c84 0 148 60 150 140s-40 150-150 150S46 312 50 222 116 78 200 78z" fill="var(--acc)" stroke="var(--edge)" stroke-width="7"/>
+        <path d="M120 150c20-30 50-44 80-44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+        <g class="eye"><circle cx="200" cy="170" r="54" fill="#fff" stroke="var(--edge)" stroke-width="7"/><circle cx="212" cy="176" r="22" fill="var(--edge)"/><circle cx="204" cy="166" r="6" fill="#fff"/></g>
+        <path d="M168 270c20 18 46 18 66 0" fill="none" stroke="var(--edge)" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </section>
+
+  <svg class="wave" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C100 0 200 0 300 24s200 24 300 0 200-24 300 0 200 24 300 0V48H0z" fill="var(--edge)"/></svg>
+  <section id="toys">
+    <div class="wrap">
+      <h2>The toys</h2>
+      <div id="grid">
+        <a class="toy" href="/feel-a-minute">
+          <svg viewBox="0 0 300 170" aria-hidden="true">
+            <circle cx="150" cy="92" r="64" fill="#fff8e6" stroke="#241505" stroke-width="6"/>
+            <rect x="138" y="14" width="24" height="18" rx="5" fill="#e9b35a" stroke="#241505" stroke-width="4"/>
+            <line x1="150" y1="92" x2="150" y2="40" stroke="#ec3a1e" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="150" cy="92" r="8" fill="#ec3a1e" stroke="#241505" stroke-width="3"/>
+            <text x="150" y="148" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#241505">60?</text>
+          </svg>
+          <h3>Feel a Minute</h3>
+          <p>No clock, no counting. Stop when you think exactly 60 seconds have passed. Then try sabotage mode.</p>
+          <b>Play</b>
+        </a>
+        <div class="toy soon">
+          <h3>Next toy</h3>
+          <p>Something odd is brewing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <svg class="wave" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1);margin-top:-1px"><path d="M0 30C100 0 200 0 300 24s200 24 300 0 200-24 300 0 200 24 300 0V48H0z" fill="var(--edge)"/></svg>
+</main>
+<footer><span>oddbloop.com</span></footer>
+</body>
+</html>

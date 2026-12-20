@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/feel-a-minute/", "destination": "/feel-a-minute", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/feel-a-minute", "destination": "https://feel-a-minute.vercel.app/" },
+    { "source": "/feel-a-minute/:path*", "destination": "https://feel-a-minute.vercel.app/:path*" }
+  ]
+}
