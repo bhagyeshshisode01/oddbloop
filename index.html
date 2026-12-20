@@ -33,7 +33,7 @@ body.cur #cursor{display:block}
 
 <style>
 #hero{position:relative;min-height:min(100svh,880px);display:grid;align-items:center;overflow:hidden;isolation:isolate}
-#goo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+#goo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;image-rendering:auto}
 #heroIn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:clamp(60px,8vw,110px) clamp(90px,10vw,140px)}
 @media(max-width:760px){#heroIn{grid-template-columns:minmax(0,1fr);text-align:center}#heroIn p{margin-inline:auto}}
 #logoRow{display:flex;align-items:center;gap:10px;font:700 18px Fredoka,system-ui,sans-serif;margin-bottom:20px}
@@ -233,7 +233,7 @@ if(fine)document.querySelectorAll('a.toy').forEach(c=>{
  c.addEventListener('pointerleave',()=>c.style.transform='')});
 
 const cv=$('goo'),ctx=cv.getContext('2d'),off=document.createElement('canvas'),oc=off.getContext('2d');
-const S=7;let W=0,H=0,img=null;
+const S=5;let W=0,H=0,img=null;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const balls=Array.from({length:8},()=>({r:rnd(.08,.15),ax:rnd(.1,.9),ay:rnd(.1,.9),fx:rnd(.08,.2),fy:rnd(.08,.2),p:rnd(0,6.28)}));
 function size(){const r=cv.getBoundingClientRect();W=Math.max(40,Math.ceil(r.width/S));H=Math.max(30,Math.ceil(r.height/S));off.width=W;off.height=H;cv.width=Math.round(r.width);cv.height=Math.round(r.height);img=oc.createImageData(W,H)}
@@ -252,9 +252,9 @@ function draw(t){
  const r=cv.getBoundingClientRect();bs.push({x:(cx-r.left)/S,y:(cy-r.top)/S,r2:(mn*.16)**2});
  const d=img.data;let k=0;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let f=0;for(const b of bs){const dx=x-b.x,dy=y-b.y;f+=b.r2/(dx*dx+dy*dy+1)}
-  if(f>1){const c=f>2.2?col2:col1;d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255}
-  else if(f>.85){d[k]=col1[0];d[k+1]=col1[1];d[k+2]=col1[2];d[k+3]=(f-.85)/.15*255}
-  else d[k+3]=0;k+=4}
+  if(f<.6){d[k+3]=0}else{const a=Math.min(1,(f-.6)/.45),m=Math.max(0,Math.min(1,(f-1.4)/2.2));
+   d[k]=col1[0]+(col2[0]-col1[0])*m;d[k+1]=col1[1]+(col2[1]-col1[1])*m;d[k+2]=col1[2]+(col2[2]-col1[2])*m;d[k+3]=a*a*(3-2*a)*255}
+  k+=4}
  oc.putImageData(img,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,cv.width,cv.height);
 }
 
