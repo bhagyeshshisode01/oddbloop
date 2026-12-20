@@ -97,7 +97,7 @@ body.cur #cursor{display:block}
 </header>
 
 <style>
-#strips{position:relative;height:150px;margin-top:-80px;z-index:2;pointer-events:none}
+#strips{position:relative;height:150px;overflow-x:clip;margin-top:-80px;z-index:2;pointer-events:none}
 .strip{position:absolute;left:-5%;width:110%;overflow:hidden;white-space:nowrap;border-block:3px solid var(--edge);padding:12px 0;font:700 clamp(20px,3vw,30px)/1 Fredoka,system-ui,sans-serif}
 .strip div{display:inline-block;animation:run 24s linear infinite}
 .strip.a{top:20px;background:var(--acc);color:#fff8e6;transform:rotate(-3deg)}
