@@ -1,6 +1,6 @@
 # oddbloop
 
-Home of theoddbloop.in: tiny toys, big feelings.
+Home of theoddbloop.in: a portfolio of games, tools and experiments.
 
 Each toy lives in its own repo and Vercel project; `vercel.json` maps a path on theoddbloop.in to it.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>oddbloop</title>
-<meta name="description" content="oddbloop makes tiny toys with big feelings: small, strange web games you can play in a minute.">
+<meta name="description" content="oddbloop is a portfolio of games, tools and experiments for the web: small projects, each built to do one thing well.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -69,13 +69,13 @@ body.cur #cursor{display:block}
     <div>
       <div id="logoRow">
         <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9c11 0 19 8 19 18s-6 18-19 18S4 39 5 28 13 9 24 9z" fill="var(--acc)" stroke="var(--edge)" stroke-width="3"/><circle cx="24" cy="22" r="7" fill="#fff" stroke="var(--edge)" stroke-width="2.5"/><circle cx="25" cy="23" r="3" fill="var(--edge)"/></svg>
-        <span>a tiny toy studio</span>
+        <span>games, tools &amp; experiments</span>
       </div>
       <h1 id="title" aria-label="oddbloop"><span style="--i:0">o</span><span style="--i:1">d</span><span style="--i:2">d</span><span style="--i:3">b</span><span style="--i:4">l</span><span style="--i:5">o</span><span style="--i:6">o</span><span style="--i:7">p</span></h1>
-      <p>Tiny toys, big feelings. Strange little web games you can finish in a minute and think about for a week.</p>
+      <p>A shelf of small things built for the web. Some you play, some you use, some are just odd. Each one does one job.</p>
       <a id="cta" href="/feel-a-minute">
         <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="25" r="19" fill="#fff8e6" stroke="#241505" stroke-width="3"/><rect x="19" y="2" width="8" height="5" rx="2" fill="#e9b35a" stroke="#241505" stroke-width="2"/><g class="hand"><line x1="23" y1="25" x2="23" y2="11" stroke="#ec3a1e" stroke-width="3" stroke-linecap="round"/></g><circle cx="23" cy="25" r="3" fill="#ec3a1e"/></svg>
-        Play Feel a Minute
+        Try the latest: Feel a Minute
       </a>
     </div>
     <svg id="mascot" viewBox="0 0 400 400" role="button" tabindex="0" aria-label="Poke the oddbloop mascot">
@@ -132,14 +132,23 @@ a.toy:hover{box-shadow:14px 14px 0 var(--acc)}
 .soon p{color:#d9bd86}
 .box{width:40%;animation:rattle 2.8s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes rattle{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-8deg)}78%{transform:rotate(7deg)}82%{transform:rotate(-5deg)}86%{transform:rotate(3deg)}}
+#chips{display:flex;gap:8px;flex-wrap:wrap;margin:-16px 0 36px}
+#chips button{font:700 17px Fredoka,system-ui,sans-serif;color:#ffe9b8;background:transparent;border:3px solid #ffe9b8;border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+#chips button:hover{transform:translateY(-2px)}
+#chips button[aria-pressed=true]{background:#ffb627;color:#241505;border-color:#ffb627}
+.kind{align-self:flex-start;font:700 14px Fredoka,system-ui,sans-serif;background:#241505;color:#ffe9b8;border-radius:999px;padding:3px 12px}
+.toy[hidden]{display:none}
+.empty{grid-column:1/-1;color:#d9bd86;margin:0}
 </style>
 <section id="toys">
   <div class="wrap">
-    <h2>The toys</h2>
-    <p class="sub">Each one takes about a minute. No sign-ups, no ads, no point. Mostly.</p>
+    <h2>The shelf</h2>
+    <p class="sub">Everything here is live, free and open source. Pick a kind or browse it all.</p>
+    <div id="chips" role="group" aria-label="Filter projects"><button aria-pressed="true" data-k="all">All</button><button aria-pressed="false" data-k="game">Games</button><button aria-pressed="false" data-k="tool">Tools</button><button aria-pressed="false" data-k="exp">Experiments</button></div>
     <div id="grid">
-      <a class="toy" href="/feel-a-minute">
+      <a class="toy" data-k="game" href="/feel-a-minute">
         <span class="tag">new</span>
+        <span class="kind">Game</span>
         <div class="art"><div class="ray"></div>
           <svg class="mini" viewBox="0 0 300 200" aria-hidden="true">
             <rect x="136" y="8" width="28" height="22" rx="6" fill="#e9b35a" stroke="#241505" stroke-width="5"/>
@@ -154,12 +163,12 @@ a.toy:hover{box-shadow:14px 14px 0 var(--acc)}
         <p>No clock, no counting. Stop when you think exactly 60 seconds have passed. Then survive sabotage mode.</p>
         <span class="go">Play</span>
       </a>
-      <div class="toy soon">
+      <div class="toy soon" data-k="any">
         <div class="art">
           <svg class="box" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 44h92v62H14z" fill="#c0852a" stroke="#ffe9b8" stroke-width="5" stroke-linejoin="round"/><path d="M8 30h104v18H8z" fill="#e9b35a" stroke="#ffe9b8" stroke-width="5" stroke-linejoin="round"/><text x="60" y="94" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="40" fill="#ffe9b8">?</text></svg>
         </div>
-        <h3>Next toy</h3>
-        <p>Something odd is brewing in the box. It keeps moving.</p>
+        <h3>Next project</h3>
+        <p>Something is brewing in the box. Could be a game, could be a tool. It keeps moving.</p>
       </div>
     </div>
   </div>
@@ -178,11 +187,11 @@ a.toy:hover{box-shadow:14px 14px 0 var(--acc)}
 <section id="rules" class="wrap">
   <div class="orb" style="width:260px;height:260px;right:0;top:40px"></div>
   <div class="orb" style="width:140px;height:140px;left:30%;bottom:20px;animation-delay:-3s"></div>
-  <h2>Toys you finish in a minute. Thoughts you don't.</h2>
+  <h2>Small projects. Each one does one job.</h2>
   <div id="stickers">
-    <div class="st" style="--r:-2deg"><div class="n">1</div><p>minute to play, give or take your inner clock</p></div>
-    <div class="st" style="--r:1.5deg"><div class="n">0</div><p>sign-ups, downloads or cookie banners</p></div>
-    <div class="st" style="--r:-1deg"><div class="n">&#8734;</div><p>overthinking afterwards, at no extra cost</p></div>
+    <div class="st" style="--r:-2deg"><div class="n">1</div><p>job per project, done properly instead of ten done badly</p></div>
+    <div class="st" style="--r:1.5deg"><div class="n">0</div><p>sign-ups, ads or cookie banners, on anything here</p></div>
+    <div class="st" style="--r:-1deg"><div class="n">100%</div><p>open source: every project has its code on GitHub</p></div>
   </div>
 </section>
 
@@ -206,7 +215,7 @@ footer p{margin:18px 0 0;font-weight:600}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=i=>document.getElementById(i);
 
-const words=['tiny toys','big feelings','play in a minute','no sign-ups','strange on purpose','made by a blob'];
+const words=['games','tools','experiments','built in public','open on GitHub','no sign-ups','strange on purpose'];
 $('sa').innerHTML=words.map(w=>w+'<b></b>').join('').repeat(6);
 $('sb').innerHTML=[...words].reverse().map(w=>w+'<b></b>').join('').repeat(6);
 
@@ -218,7 +227,7 @@ if(fine){document.body.classList.add('cur');
  document.querySelectorAll('a,#mascot,.st,.toy').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))})}
 
 const masc=$('mascot'),pupil=$('pupil'),bubble=$('bubble');
-const lines=['bloop!','hey, that tickles','I am 98% goo','poke harder','you found me','try sabotage mode'];
+const lines=['bloop!','hey, that tickles','I am 98% goo','poke harder','you found me','more projects soon'];
 let li=0,ac=null;
 function boop(){
  masc.classList.remove('squash');void masc.getBoundingClientRect();masc.classList.add('squash');
@@ -232,6 +241,9 @@ if(fine)document.querySelectorAll('a.toy').forEach(c=>{
  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateX(${(-y*12).toFixed(2)}deg) rotateY(${(x*14).toFixed(2)}deg) scale(1.02)`});
  c.addEventListener('pointerleave',()=>c.style.transform='')});
 
+
+const chips=[...document.querySelectorAll('#chips button')],cards=[...document.querySelectorAll('#grid .toy')];
+chips.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;chips.forEach(c=>c.setAttribute('aria-pressed',c===b));cards.forEach(c=>c.hidden=!(k==='all'||c.dataset.k===k||c.dataset.k==='any'))}));
 const cv=$('goo'),ctx=cv.getContext('2d'),off=document.createElement('canvas'),oc=off.getContext('2d');
 const S=5;let W=0,H=0,img=null;
 const rnd=(a,b)=>a+Math.random()*(b-a);
