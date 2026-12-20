@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>oddbloop</title>
-<meta name="description" content="oddbloop is a portfolio of games, tools and experiments for the web: small projects, each built to do one thing well.">
+<meta name="description" content="oddbloop is a portfolio of products, analytical tools, prototypes, games and experiments built for the web. Every project is live and open source.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -69,10 +69,10 @@ body.cur #cursor{display:block}
     <div>
       <div id="logoRow">
         <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9c11 0 19 8 19 18s-6 18-19 18S4 39 5 28 13 9 24 9z" fill="var(--acc)" stroke="var(--edge)" stroke-width="3"/><circle cx="24" cy="22" r="7" fill="#fff" stroke="var(--edge)" stroke-width="2.5"/><circle cx="25" cy="23" r="3" fill="var(--edge)"/></svg>
-        <span>games, tools &amp; experiments</span>
+        <span>products, tools &amp; experiments</span>
       </div>
       <h1 id="title" aria-label="oddbloop"><span style="--i:0">o</span><span style="--i:1">d</span><span style="--i:2">d</span><span style="--i:3">b</span><span style="--i:4">l</span><span style="--i:5">o</span><span style="--i:6">o</span><span style="--i:7">p</span></h1>
-      <p>A shelf of small things built for the web. Some you play, some you use, some are just odd. Each one does one job.</p>
+      <p>A portfolio of things I build for the web: product prototypes, analytical tools, games and experiments. Each one is live, usable and open source.</p>
       <a id="cta" href="/feel-a-minute">
         <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="25" r="19" fill="#fff8e6" stroke="#241505" stroke-width="3"/><rect x="19" y="2" width="8" height="5" rx="2" fill="#e9b35a" stroke="#241505" stroke-width="2"/><g class="hand"><line x1="23" y1="25" x2="23" y2="11" stroke="#ec3a1e" stroke-width="3" stroke-linecap="round"/></g><circle cx="23" cy="25" r="3" fill="#ec3a1e"/></svg>
         Try the latest: Feel a Minute
@@ -142,9 +142,9 @@ a.toy:hover{box-shadow:14px 14px 0 var(--acc)}
 </style>
 <section id="toys">
   <div class="wrap">
-    <h2>The shelf</h2>
-    <p class="sub">Everything here is live, free and open source. Pick a kind or browse it all.</p>
-    <div id="chips" role="group" aria-label="Filter projects"><button aria-pressed="true" data-k="all">All</button><button aria-pressed="false" data-k="game">Games</button><button aria-pressed="false" data-k="tool">Tools</button><button aria-pressed="false" data-k="exp">Experiments</button></div>
+    <h2>The portfolio</h2>
+    <p class="sub">Everything here is live and open source. Filter by kind, or browse it all.</p>
+    <div id="chips" role="group" aria-label="Filter projects"><button aria-pressed="true" data-k="all">All</button><button aria-pressed="false" data-k="tool">Products &amp; tools</button><button aria-pressed="false" data-k="game">Games</button><button aria-pressed="false" data-k="exp">Experiments</button></div>
     <div id="grid">
       <a class="toy" data-k="game" href="/feel-a-minute">
         <span class="tag">new</span>
@@ -168,7 +168,7 @@ a.toy:hover{box-shadow:14px 14px 0 var(--acc)}
           <svg class="box" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 44h92v62H14z" fill="#c0852a" stroke="#ffe9b8" stroke-width="5" stroke-linejoin="round"/><path d="M8 30h104v18H8z" fill="#e9b35a" stroke="#ffe9b8" stroke-width="5" stroke-linejoin="round"/><text x="60" y="94" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="40" fill="#ffe9b8">?</text></svg>
         </div>
         <h3>Next project</h3>
-        <p>Something is brewing in the box. Could be a game, could be a tool. It keeps moving.</p>
+        <p>In progress. Products, tools and games land here as they ship.</p>
       </div>
     </div>
   </div>
@@ -187,10 +187,10 @@ a.toy:hover{box-shadow:14px 14px 0 var(--acc)}
 <section id="rules" class="wrap">
   <div class="orb" style="width:260px;height:260px;right:0;top:40px"></div>
   <div class="orb" style="width:140px;height:140px;left:30%;bottom:20px;animation-delay:-3s"></div>
-  <h2>Small projects. Each one does one job.</h2>
+  <h2>Built to be used, not just shown.</h2>
   <div id="stickers">
-    <div class="st" style="--r:-2deg"><div class="n">1</div><p>job per project, done properly instead of ten done badly</p></div>
-    <div class="st" style="--r:1.5deg"><div class="n">0</div><p>sign-ups, ads or cookie banners, on anything here</p></div>
+    <div class="st" style="--r:-2deg"><div class="n">1</div><p>clear problem per project, scoped and shipped end to end</p></div>
+    <div class="st" style="--r:1.5deg"><div class="n">0</div><p>sign-ups or paywalls: open the link and use it</p></div>
     <div class="st" style="--r:-1deg"><div class="n">100%</div><p>open source: every project has its code on GitHub</p></div>
   </div>
 </section>
@@ -215,7 +215,7 @@ footer p{margin:18px 0 0;font-weight:600}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=i=>document.getElementById(i);
 
-const words=['games','tools','experiments','built in public','open on GitHub','no sign-ups','strange on purpose'];
+const words=['products','analytical tools','prototypes','games','experiments','built in public','open on GitHub'];
 $('sa').innerHTML=words.map(w=>w+'<b></b>').join('').repeat(6);
 $('sb').innerHTML=[...words].reverse().map(w=>w+'<b></b>').join('').repeat(6);
 
