@@ -1,10 +1,13 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/feel-a-minute/", "destination": "/feel-a-minute", "permanent": true }
+    { "source": "/feel-a-minute/", "destination": "/feel-a-minute", "permanent": true },
+    { "source": "/shadow-walker/", "destination": "/shadow-walker", "permanent": true }
   ],
   "rewrites": [
     { "source": "/feel-a-minute", "destination": "https://feel-a-minute.vercel.app/" },
-    { "source": "/feel-a-minute/:path*", "destination": "https://feel-a-minute.vercel.app/:path*" }
+    { "source": "/feel-a-minute/:path*", "destination": "https://feel-a-minute.vercel.app/:path*" },
+    { "source": "/shadow-walker", "destination": "https://shadow-walker-sigma.vercel.app/" },
+    { "source": "/shadow-walker/:path*", "destination": "https://shadow-walker-sigma.vercel.app/shadow-walker/:path*" }
   ]
 }
